@@ -1,4 +1,5 @@
 @import url('https://fonts.cdnfonts.com/css/google-sans');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -13,6 +14,26 @@
   font-family: 'Google Sans', 'Google Sans Display', 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
+/* Whole site at 110% on desktop/laptop screens. Full-screen sizes divide by
+   --site-zoom (e.g. calc(100svh / var(--site-zoom))) so they still fit exactly. */
+@layer base {
+  html {
+    --site-zoom: 1;
+    zoom: var(--site-zoom);
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      --site-zoom: 1.1;
+    }
+  }
+
+  /* Intro video (IntroOverlay): no page scrolling underneath it */
+  html.intro-playing {
+    overflow: hidden;
+  }
+}
+
 body {
   font-family: 'Google Sans', 'Google Sans Display', 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: #ffffff;
@@ -22,10 +43,8 @@ body {
   padding: 0;
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
+/* Smooth scrolling for #links is handled by <SmoothAnchorScroll /> in JS:
+   CSS `scroll-behavior: smooth` breaks GSAP ScrollTrigger measurements. */
 
 @keyframes googleBorderSpin {
   0% {
@@ -208,4 +227,142 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #4285f3;
+}
+/* Hanging photo cards in the hero: gentle sway from the nail */
+@keyframes hangSway {
+  0% { transform: rotate(-2.2deg); }
+  100% { transform: rotate(2.2deg); }
+}
+
+.hang-sway {
+  transform-origin: top center;
+  animation: hangSway 4.5s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hang-sway { animation: none; }
+}
+
+/*
+ * Hero "Register Now" button
+ * From Uiverse.io by Randdose - https://uiverse.io/Randdose/brown-grasshopper-46
+ * MIT License, Copyright (c) Randdose (Randomness)
+ * Adapted: scoped class name, solid Google yellow fill instead of the
+ * mediumspringgreen outline, light-yellow hover circles, darker amber instead
+ * of teal for the pressed state, smaller size, rounder corners, focus ring added.
+ */
+.register-cta {
+  all: unset;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 0.55em 1.6em;
+  border: #fbbc04 solid 0.15em;
+  border-radius: 0.6em;
+  background: #fbbc04;
+  color: #202124;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(251, 188, 4, 0.35);
+  transition: border 300ms, color 300ms;
+  user-select: none;
+}
+
+.register-cta span {
+  z-index: 1;
+}
+
+.register-cta:hover {
+  color: #000000;
+}
+
+.register-cta:active {
+  border-color: #e37400;
+}
+
+.register-cta:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.register-cta::after,
+.register-cta::before {
+  content: "";
+  position: absolute;
+  width: 9em;
+  aspect-ratio: 1;
+  background: #ffe082;
+  opacity: 60%;
+  border-radius: 50%;
+  transition: transform 500ms, background 300ms;
+}
+
+.register-cta::before {
+  left: 0;
+  transform: translateX(-8em);
+}
+
+.register-cta::after {
+  right: 0;
+  transform: translateX(8em);
+}
+
+.register-cta:hover::before {
+  transform: translateX(-1em);
+}
+
+.register-cta:hover::after {
+  transform: translateX(1em);
+}
+
+.register-cta:active::before,
+.register-cta:active::after {
+  background: #e37400;
+}
+
+/* ------------------------------------------------------------------ */
+/* Venue section ("Mark your map for DevFest 2026")                    */
+/* ------------------------------------------------------------------ */
+.venue-cloud {
+  position: absolute;
+  display: block;
+  aspect-ratio: 2.2 / 1;
+  border-radius: 999px;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side at 35% 60%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(closest-side at 65% 45%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 100%);
+  animation: venueCloudDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes venueCloudDrift {
+  0% { transform: translateX(-6%); }
+  100% { transform: translateX(8%); }
+}
+
+.venue-halo {
+  border: 3px solid rgba(66, 133, 244, 0.65);
+  background: radial-gradient(circle, rgba(66, 133, 244, 0.18), rgba(66, 133, 244, 0) 70%);
+  animation: venueHalo 2.4s ease-out infinite;
+}
+
+@keyframes venueHalo {
+  0% { transform: scale(0.55); opacity: 0.9; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+.venue-pin-glow {
+  filter: drop-shadow(0 0 10px rgba(234, 67, 53, 0.75)) drop-shadow(0 0 24px rgba(234, 67, 53, 0.45));
+  animation: venuePinBob 2.2s ease-in-out infinite;
+}
+
+@keyframes venuePinBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venue-cloud, .venue-halo, .venue-pin-glow { animation: none; }
 }

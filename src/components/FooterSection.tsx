@@ -1,16 +1,18 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { GDGLogo } from "./GoogleLogo";
 
 export function FooterSection() {
   const navLinks = [
-    { name: "Home", href: "#" },
-    { name: "About", href: "#about" },
-    { name: "Events", href: "#events" },
-    { name: "Community", href: "#community" },
-    { name: "Team", href: "#team" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "/" },
+    { name: "About", href: "/#about" },
+    { name: "Speakers", href: "/#speakers" },
+    { name: "Venue", href: "/#venue" },
+    { name: "Agenda", href: "/#agenda" },
+    { name: "Team", href: "/#team" },
+    { name: "Contact", href: "/#contact" },
   ];
 
   const socialLinks = [
@@ -111,8 +113,8 @@ export function FooterSection() {
         {/* --------------------------------------------------------- */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-10 sm:pb-12 border-b border-[#F1F3F4]/80">
           {/* Left: GDG Madurai Logo */}
-          <a
-            href="#"
+          <Link
+            href="/"
             className="inline-flex items-center transition-opacity duration-200 hover:opacity-85 self-start"
             aria-label="Google Developer Groups Madurai Home"
           >
@@ -120,7 +122,7 @@ export function FooterSection() {
               variant="dark"
               className="h-9 sm:h-10 md:h-11 w-auto object-contain"
             />
-          </a>
+          </Link>
 
           {/* Right: Minimal Navigation Links */}
           <nav

@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { GDGLogo } from "./GoogleLogo";
 import { Menu, X } from "lucide-react";
 
-export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
+export function Navbar({ solid = false }: { solid?: boolean } = {}) {
+  const [scrolledPastTop, setIsScrolled] = useState(false);
+  // pages without the dark hero video use the solid bar from the start
+  const isScrolled = solid || scrolledPastTop;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -17,12 +20,13 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Home", href: "#" },
-    { name: "About", href: "#about" },
-    { name: "Events", href: "#events" },
-    { name: "Community", href: "#community" },
-    { name: "Team", href: "#team" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "/" },
+    { name: "About", href: "/#about" },
+    { name: "Speakers", href: "/#speakers" },
+    { name: "Venue", href: "/#venue" },
+    { name: "Agenda", href: "/#agenda" },
+    { name: "Team", href: "/#team" },
+    { name: "Contact", href: "/#contact" },
   ];
 
   return (
@@ -35,13 +39,13 @@ export function Navbar() {
     >
       <div className="max-w-[1300px] mx-auto px-6 sm:px-10 md:px-14 flex items-center justify-between">
         {/* Brand Logo - Enlarged GDG Logo */}
-        <a
-          href="#"
+        <Link
+          href="/"
           className="inline-flex items-center transition-opacity duration-200 hover:opacity-90"
           aria-label="Google Developer Groups Madurai"
         >
           <GDGLogo className="h-9 sm:h-11 md:h-13 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]" />
-        </a>
+        </Link>
 
         {/* Desktop Navigation Links: Home · About · Events · Community · Team · Contact */}
         <nav className="hidden md:flex items-center gap-7 lg:gap-9">

@@ -430,12 +430,12 @@ export function ScrollTypographySection() {
         ref={containerRef}
         className="hidden md:block relative z-10 w-full bg-white font-sans"
         style={{
-          height: "300vh",
+          height: "calc(300vh / var(--site-zoom))",
         }}
         aria-label="About GDG Madurai Storytelling"
       >
         {/* Sticky Fullscreen Pinned Viewport (FIRST CHILD - ALWAYS VISIBLE) */}
-        <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden bg-white px-6 sm:px-10 md:px-16 pointer-events-none">
+        <div className="sticky top-0 h-[calc(100vh/var(--site-zoom))] w-full flex items-center justify-center overflow-hidden bg-white px-6 sm:px-10 md:px-16 pointer-events-none">
           {/* Gemini Voice Activation Ambient Corner Glow Layer */}
           <div
             ref={geminiGlowRef}

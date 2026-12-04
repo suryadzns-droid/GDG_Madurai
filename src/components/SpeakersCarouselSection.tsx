@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { SPEAKERS, Speaker } from "@/data/speakersData";
+import { TitleDashes } from "./TitleDashes";
 
 export function SpeakersCarouselSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -127,9 +128,6 @@ export function SpeakersCarouselSection() {
       <div className="w-[94%] sm:w-[90%] md:w-[85%] max-w-[1280px] mx-auto mb-6 sm:mb-8 md:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
         {/* Left Side: Title & Subtitle */}
         <div className="text-left max-w-[620px]">
-          <span className="text-[11px] sm:text-[12px] font-bold tracking-[0.08em] text-[#4285F4] uppercase bg-[#4285F4]/8 px-3.5 py-1.5 rounded-full border border-[#4285F4]/15 inline-block mb-2 sm:mb-3">
-            Google Developer Groups Madurai 2026
-          </span>
           <h2
             className="text-[#202124] font-semibold tracking-tight text-left"
             style={{
@@ -140,8 +138,9 @@ export function SpeakersCarouselSection() {
           >
             Meet Our Speakers
           </h2>
+          <TitleDashes className="mt-3 sm:mt-4" />
           <p className="mt-2 text-[15px] sm:text-[17px] font-normal text-[#5F6368] leading-relaxed">
-            Learn from the people building what’s next.
+            Inspiring minds. Powerful ideas. Unforgettable talks.
           </p>
         </div>
 
@@ -151,7 +150,9 @@ export function SpeakersCarouselSection() {
             Have a story worth sharing?
           </p>
           <a
-            href="#call-for-speakers"
+            href="https://openmadurai.org/events/7fbfe316-2743-4a3b-80c4-e3910649855d/register/235b88b6-d44f-4a31-b15b-b1b337a4d7aa"
+            target="_blank"
+            rel="noopener noreferrer"
             className="google-gradient-border-btn group"
             aria-label="Take the stage. Become a speaker."
           >
