@@ -3,6 +3,8 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import Matter from "matter-js";
+import { TitleDashes } from "./TitleDashes";
+import { siteZoom } from "@/lib/siteZoom";
 
 interface TeamMember {
   id: string;
@@ -149,8 +151,8 @@ export function TeamIdCardsSection() {
     });
     engineRef.current = engine;
 
-    const rect = container.getBoundingClientRect();
-    const containerW = rect.width > 400 ? rect.width : 1200;
+    const pageW = container.clientWidth; // page pixels (unaffected by the 110% site zoom)
+    const containerW = pageW > 400 ? pageW : 1200;
     const layout = getLayout(containerW);
 
     setDimensions({
@@ -349,8 +351,7 @@ export function TeamIdCardsSection() {
     // Handle window resize
     const handleResize = () => {
       if (!container) return;
-      const newRect = container.getBoundingClientRect();
-      const newContainerW = newRect.width;
+      const newContainerW = container.clientWidth;
       const newLayout = getLayout(newContainerW);
 
       setDimensions({
@@ -403,8 +404,9 @@ export function TeamIdCardsSection() {
     if (!body) return;
 
     const rect = container.getBoundingClientRect();
-    const pointerX = e.clientX - rect.left;
-    const pointerY = e.clientY - rect.top;
+    const z = siteZoom();
+    const pointerX = (e.clientX - rect.left) / z;
+    const pointerY = (e.clientY - rect.top) / z;
 
     // Convert pointer to local body coordinates relative to card center
     const dx = pointerX - body.position.x;
@@ -434,8 +436,9 @@ export function TeamIdCardsSection() {
     if (!container) return;
 
     const rect = container.getBoundingClientRect();
-    activeDrag.currentX = e.clientX - rect.left;
-    activeDrag.currentY = e.clientY - rect.top;
+    const z = siteZoom();
+    activeDrag.currentX = (e.clientX - rect.left) / z;
+    activeDrag.currentY = (e.clientY - rect.top) / z;
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -461,9 +464,6 @@ export function TeamIdCardsSection() {
       {/* --------------------------------------------------------- */}
       <div className="w-[94%] sm:w-[90%] md:w-[85%] max-w-[1280px] mx-auto mb-6 sm:mb-8 md:mb-12">
         <div className="text-left max-w-[640px]">
-          <span className="text-[11px] sm:text-[12px] font-bold tracking-[0.08em] text-[#34A853] uppercase block mb-2 sm:mb-3">
-            Core Organizing Team 2026
-          </span>
           <h2
             className="text-[#202124] font-semibold tracking-tight text-left"
             style={{
@@ -474,6 +474,7 @@ export function TeamIdCardsSection() {
           >
             Behind the Community
           </h2>
+          <TitleDashes className="mt-3 sm:mt-4" />
           <p className="mt-2 text-[15px] sm:text-[17px] font-normal text-[#5F6368] leading-relaxed">
             The passionate developers, designers, and community architects powering GDG Madurai.
           </p>
